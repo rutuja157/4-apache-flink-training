@@ -1,0 +1,44 @@
+CREATE TABLE IF NOT EXISTS processed_events (
+    ip VARCHAR,
+    event_timestamp TIMESTAMP(3),
+    referrer VARCHAR,
+    host VARCHAR,
+    url VARCHAR,
+    geodata VARCHAR
+);
+
+create TABLE IF NOT EXISTS processed_events_aggregated_source(
+            event_hour TIMESTAMP(3),
+            host VARCHAR,
+            referrer VARCHAR,
+            num_hits BIGINT
+        )
+
+create TABLE IF NOT EXISTS  processed_events_aggregated(
+            event_hour TIMESTAMP(3),
+            host VARCHAR,
+            num_hits BIGINT
+        )
+
+        
+select * from processed_events
+
+delete from processed_events
+--
+--need this table to prostgres to be able to collect the data 
+----Kafka_WEB_trafic_Screat-"Y05ZLtvCqopUbMkG2LcC24MUWocNuTYVKp1pf1U7YrkjJg9VBS1PBdGuSt3rx+mD"
+--Kafka_web_traffic_key- "CAKHHIO74VLR7LYK"
+--
+--https://www.io2location.io/-->loggedin with rutujac566@gmail.com--"https://api.ip2location.io/?key=4A1CC7ECEF88C2A6A3179737CC39A45B&ip=96.240.100.152"
+--run this on terminal-->docker compose --env-file flink-env.env up --build --remove-orphans  -d
+--then to kick start the start_job run-->docker compose exec jobmanager ./bin/flink run -py /opt/src/job/start_job.py --pyFiles /opt/src -d
+
+--in start_job
+--you need to give flink the ability to say that we are doing stream environment because flink can also enable batch mode like .enable_batchmode 
+--but default is streaming so dont have to worry about eb]nabling --so set env=StreamExecutionEnvironment
+--so 1st we are having execution environment  and then settings
+--then t_env this is where we are defining our sources, this is where we are going to store rest of the time like 
+--like in spark context and later on use it like dataframe,allow us to work more with like spark equivalant dataframe is
+--then 1st thing we do is create temp function -which is like registering the udf(user defined funtion) in spark
+
+--this create table does not actually create tble its just to flik to aware of schema
